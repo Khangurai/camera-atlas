@@ -2,8 +2,8 @@
    datasets or third-party frames are fetched during browsing. */
 (() => {
  'use strict';
- const env=window.AtlasEdition, ai=window.AtlasFinder;
- if(!env?.studio || !ai || env.page==='home' || !document.querySelector('link[href$="/studio/base.css"]')?.sheet) return;
+ const env=window.AtlasStudio, ai=window.AtlasFinder;
+ if(!env || !ai) return;
  const slug=env.page, sony=slug==='sony', fuji=slug==='fujifilm';
  const brand=sony?'Sony':fuji?'Fujifilm':'Canon';
  const featureId=sony?'c0':fuji?'x-t6':'r8ii';
@@ -133,17 +133,17 @@
  const opts=(arr,value)=>arr.map(x=>opt(x,x,value)).join('');
  const style=document.createElement('link');
  style.rel='stylesheet';
- style.href=new URL('archive.css',document.currentScript.src).href;
+ style.href=new URL('archive.css?v=2',document.currentScript.src).href;
 
 
  root.innerHTML=`<header><div class="wrap bar">
-   <a class="brand" href="${env.pathToHome}" aria-label="Camera Atlas home"><img width="30" height="30" src="../media/aperture.svg" alt="">Camera Atlas</a>
+   <a class="brand" href="../" aria-label="Camera Atlas home"><img width="30" height="30" src="../media/aperture.svg" alt="">Camera Atlas</a>
    <nav aria-label="${brand} collection">
     ${btn('kind','Cameras','','c')+btn('kind','Lenses','','l')+btn('history','History')+btn('tools','Tools'+svg('down',14))}
    </nav>
    <div class="actions">${btn('saved',svg('saved',19)+'<span>Saved</span>','quiet','','aria-label="Saved models"')}
    ${btn('compare',svg('compare')+'Compare <b id="qty">0</b>','outline')}
-   ${env.toggle('studio')}</div>
+   </div>
  </div></header>
  <main><section class="cover">
   <div class="wrap hero">
@@ -531,10 +531,18 @@
    a.href=URL.createObjectURL(blob); a.download=slug+'-'+formatName(kind)+'.csv';a.click();
    setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  }
+ function sonyNotes(){
+   return document.getElementById(kind==='c'?'camera-notes':'lens-notes').content;
+ }
  function sourcesView(){
-   if(!sony){modal.close();sources();return}
-   const reference=document.querySelector(kind==='c'?'#cameraPage .source':'#lensPage .source');
-   show('Sources & coverage',reference.innerHTML,'sources');
+   if(!sony){
+     const link=(url,title)=>`<a href="${html(url)}" target="_blank" rel="noopener noreferrer">${html(title)}</a>`;
+     show('Sources & coverage',sources(link),'sources');
+     return;
+   }
+   let contents=sonyNotes().querySelector('.source').innerHTML;
+   if(kind==='c')contents+='<ul>'+Object.values(links).map(([label,url])=>'<li>'+linksOut(url,label)+'</li>').join('')+'</ul>';
+   show('Sources & coverage',contents,'sources');
  }
 
  const browse=()=>el('.library').scrollIntoView({block:'start'});
@@ -574,15 +582,17 @@
      field.value=''; render(true);browse();
    }else if(act==='top')toTop();
    else if(act==='tools')toolsView();
-   else if(act==='history')document.getElementById('storyLink').click();
+   else if(act==='history')env.openHistory();
    else if(act==='model')open3D();
-   else if(act==='film'&&fuji){modal.close();film()}
+   else if(act==='film'&&fuji)show('Film looks',film(),'film');
    else if(act==='mount')mountGuide(x);
    else if(act==='sources')sourcesView();
    else if(act==='guide'&&sony){
-      const items=document.querySelectorAll(kind==='c'?'#cameraPage .helpgrid .help':'#lensPage .lens-explain .help');
+      const cards=Array.from(sonyNotes().querySelectorAll('.helpgrid .help'),entry=>entry.innerHTML);
+      if(kind==='c')cards.push(...useCases.map(([title,choice,note])=>
+        `<h3>${html(title)}</h3><p><strong>${html(choice)}</strong></p><p>${html(note)}</p>`));
       show(kind==='c'?'Sony field guide':'Lens names explained',
-        Array.from(items,entry=>'<section class="helper">'+entry.innerHTML+'</section>').join(''));
+        cards.map(card=>'<section class="helper">'+card+'</section>').join(''));
    }
    else if(act==='sensor')sensors();
    else if(act==='finder')finder();
@@ -620,21 +630,15 @@
  root.addEventListener('error',e=>{
    if(e.target.matches?.('.shot img'))e.target.parentElement.textContent='Image unavailable';
  },true);
- // Activate only after a complete first render. Native dialogs and Classic
- // navigation remain independent of this shadow tree.
- setHeading();render(true);
+ setHeading();
+ render(true);
  style.addEventListener('load',()=>{
-   const product=hero.cloneNode(false);
-   product.removeAttribute('id');product.removeAttribute('class');
-   const syncHero=()=>{const src=hero.src;if(product.src!==src)product.src=src};
-   hero.addEventListener('load',syncHero);syncHero();
-   el('#hero-art').append(product);
+   el('#hero-art').append(hero);
+   document.getElementById('archive-status').remove();
    env.light(el('.visual'));
    node.hidden=false;
-   document.body.classList.add('studio-on');
    document.addEventListener('keydown',e=>{
      if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
-     e.stopPropagation();
      if(!modal.open&&!document.querySelector('dialog[open]')&&root.activeElement!==field){
        e.preventDefault();field.focus();field.select();
      }

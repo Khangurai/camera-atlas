@@ -3,7 +3,6 @@
    phrases and short English queries share a label. No external requests. */
 (() => {
   'use strict';
-  if (!window.AtlasEdition?.studio) return;
   const examples = {
     Portrait:'portrait portraits headshot bokeh people model လူပုံ ပုံတူ နောက်ခံဝါး မော်ဒယ် မျက်နှာ',
     Travel:'travel trip hiking lightweight adventure compact everyday ခရီးသွား ခရီးဆောင် ပေါ့ပါး နေ့စဉ် မိသားစု',
