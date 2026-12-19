@@ -25,17 +25,17 @@ dialog.addEventListener('click', e => {
 const modelList = {
   "canon": {
     "brand": "canon",
-    "id": "70e9787cf60143638408e3ecdcf8f115",
-    "name": "Canon EOS R5 Mark II",
-    "author": "chwash",
-    "source": "https://sketchfab.com/3d-models/canon-eos-r5-mark-ii-0612015245-texture-fbx-70e9787cf60143638408e3ecdcf8f115"
+    "id": "cd470005397c48ec8b68bb8a4609ecd1",
+    "name": "Canon EOS RP",
+    "author": "FaHaD_RaTuL",
+    "source": "https://sketchfab.com/3d-models/canon-eos-rp-mirrorless-camera-3d-model-cd470005397c48ec8b68bb8a4609ecd1"
   },
   "sony": {
     "brand": "sony",
-    "id": "966bbdabebb64099907b110b1821db7b",
-    "name": "Sony Alpha 7 IV",
-    "author": "Metazeon",
-    "source": "https://sketchfab.com/3d-models/sony-a7m4-camera-966bbdabebb64099907b110b1821db7b"
+    "id": "257d4f000e664da880d70d3bcdce1c8c",
+    "name": "Sony A7",
+    "author": "john6ooth",
+    "source": "https://sketchfab.com/3d-models/sony-a7-257d4f000e664da880d70d3bcdce1c8c"
   },
   "fuji": {
     "brand": "fuji",
