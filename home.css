@@ -168,3 +168,14 @@ dialog{padding:0 18px 20px}
   .model-dialog{padding:0 12px 14px}
 }
 @media(max-width:370px){main{width:89%}.guide{min-height:101px}.caption{padding:10px 8px}}
+
+/* Flagship product photography: preserve compact cards and original navigation. */
+.guide .stage{background:#fff}
+.fuji .stage{background:#f8f8f8}
+.guide .stage:before,.guide .stage:after{display:none}
+.guide .stage img{object-fit:contain;mask-image:none;filter:none;transform:none;object-position:center}
+.canon .stage img{padding:8px}
+.sony .stage img{object-fit:cover}
+.fuji .stage img{object-fit:cover;transform:scale(1.28)}
+@media(hover:hover){.guide:hover .stage img{transform:scale(1.035)}.fuji:hover .stage img{transform:scale(1.32)}}
+@media(max-width:880px){.canon .stage img{padding:5px}.fuji .stage img{transform:scale(1.17)}}
