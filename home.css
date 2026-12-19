@@ -124,3 +124,47 @@ dialog{padding:0 18px 20px}
 .guide{min-height:114px}.wordmark,.sony .wordmark{width:84px}.fuji .wordmark{width:95px}.stats{margin-top:9px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Compact brand gallery and on-demand 3D viewer */
+.guides{width:min(100%,850px);gap:clamp(12px,1.55vw,20px)}
+.guide-card{position:relative;min-width:0}
+.guide{height:100%;border-radius:16px}
+.stage{aspect-ratio:1.52}
+.caption{padding:12px 15px 19px}
+.caption h2{height:27px}
+.wordmark,.sony .wordmark{width:108px}
+.fuji .wordmark{width:121px}
+.stats{font-size:.8rem;gap:12px;margin-top:11px}
+.stats span{gap:5px}
+.stats .icon{width:15px;height:15px}
+.view3d{position:absolute;z-index:3;top:9px;right:9px;display:flex;align-items:center;gap:5px;padding:7px 9px;background:#111719d9;color:#eef4f2;border:1px solid #ffffff52;border-radius:8px;font-size:.72rem;font-weight:700;line-height:1.2;backdrop-filter:blur(8px);box-shadow:0 2px 10px #0003}
+.view3d .icon{width:15px;height:15px}
+.view3d:hover,.view3d:focus-visible{background:#d3f6e5;color:#10251b}
+.model-dialog{width:min(94vw,820px);padding:0 20px 20px}
+.model-dialog .dialogHead{padding:16px 0 12px;gap:10px}
+.model-dialog h2{font-size:clamp(1.05rem,3.4vw,1.4rem);letter-spacing:-.025em}
+.dialog-close{padding:8px;border-radius:50%;background:var(--edge);flex:none}
+.model-stage{aspect-ratio:16/10;max-height:57dvh;background:#111719;border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+.model-stage iframe{width:100%;height:100%;border:0;display:block}
+.model-dialog .model-instructions{font-size:.9rem;margin:10px 0 6px}
+.model-credit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+#modelNote{display:block;font-size:.76rem;margin-top:8px}
+#modelNote[hidden]{display:none}
+@media(min-width:881px) and (max-width:1040px){.guides{width:min(100%,790px)}}
+@media(max-width:880px){
+  main{width:min(84%,440px);padding:30px 0}
+  .guides{grid-template-columns:1fr;gap:11px}
+  .guide{display:grid;grid-template-columns:46% 54%;min-height:108px}
+  .stage{height:100%;width:100%;aspect-ratio:auto}
+  .stage img{position:absolute;inset:0;object-fit:cover}
+  .canon .stage img{object-fit:cover;mask-image:none}
+  .stage:after{background:linear-gradient(to left,var(--frame),transparent 14%)}
+  .caption{align-self:center;padding:12px 10px}
+  .caption h2{height:22px}
+  .wordmark,.sony .wordmark{width:91px}.fuji .wordmark{width:103px}
+  .stats{display:grid;margin-top:8px;gap:4px}
+  .view3d{left:6px;right:auto;top:6px;font-size:.67rem;padding:5px 6px;gap:3px}
+  .view3d .icon{width:13px;height:13px}
+  .model-dialog{padding:0 12px 14px}
+}
+@media(max-width:370px){main{width:89%}.guide{min-height:101px}.caption{padding:10px 8px}}

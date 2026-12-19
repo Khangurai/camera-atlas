@@ -40,38 +40,57 @@
       <p lang="my">Camera နဲ့ Lens တွေကို Series နဲ့ Generation အလိုက် လေ့လာနိုင်ပါတယ်။ <span>Brand တစ်ခုကို ရွေးချယ်ပါ။</span></p>
     </div>
     <div class="guides">
-      <a class="guide canon" href="./canon/" target="_blank" rel="noopener noreferrer" aria-label="Canon camera and lens atlas, opens in a new tab">
-        <div class="stage"><img src="./media/canon-r5-ii.webp" width="1360" height="935" alt="Canon EOS R5 Mark II" fetchpriority="high"></div>
-        <div class="caption">
-          <h2><img class="wordmark" src="./media/canon.svg" alt="Canon"></h2>
-          <div class="stats">
-            <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>913 Cameras</span>
-            <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>556 Lenses</span>
+      <div class="guide-card">
+        <a class="guide canon" href="./canon/" target="_blank" rel="noopener noreferrer" aria-label="Canon camera and lens atlas, opens in a new tab">
+          <div class="stage"><img src="./media/canon-r5-ii.webp" width="1360" height="935" alt="Canon EOS R5 Mark II" fetchpriority="high"></div>
+          <div class="caption">
+            <h2><img class="wordmark" src="./media/canon.svg" alt="Canon"></h2>
+            <div class="stats">
+              <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>913 Cameras</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>556 Lenses</span>
+            </div>
           </div>
-        </div>
-      </a>
-      <a class="guide sony" href="./sony/" target="_blank" rel="noopener noreferrer" aria-label="Sony camera and lens atlas, opens in a new tab">
-        <div class="stage"><img src="./media/sony-a7-iv.webp" width="1360" height="765" alt="Sony Alpha 7 IV" fetchpriority="high"></div>
-        <div class="caption">
-          <h2><img class="wordmark" src="./media/sony.svg" alt="Sony"></h2>
-          <div class="stats">
-            <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>82 Cameras</span>
-            <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>92 Lenses</span>
+        </a>
+        <button class="view3d" type="button" data-model="canon" aria-haspopup="dialog" aria-label="3D view of Canon EOS R5 Mark II"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D View</button>
+      </div>
+      <div class="guide-card">
+        <a class="guide sony" href="./sony/" target="_blank" rel="noopener noreferrer" aria-label="Sony camera and lens atlas, opens in a new tab">
+          <div class="stage"><img src="./media/sony-a7-iv.webp" width="1360" height="765" alt="Sony Alpha 7 IV" fetchpriority="high"></div>
+          <div class="caption">
+            <h2><img class="wordmark" src="./media/sony.svg" alt="Sony"></h2>
+            <div class="stats">
+              <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>82 Cameras</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>92 Lenses</span>
+            </div>
           </div>
-        </div>
-      </a>
-      <a class="guide fuji" href="./fujifilm/" target="_blank" rel="noopener noreferrer" aria-label="Fujifilm camera and lens atlas, opens in a new tab">
-        <div class="stage"><img src="./media/fujifilm-xt5.webp" width="1360" height="907" alt="Fujifilm X-T5" fetchpriority="high"></div>
-        <div class="caption">
-          <h2><img class="wordmark" src="./media/fujifilm.svg" alt="Fujifilm"></h2>
-          <div class="stats">
-            <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>61 Cameras</span>
-            <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>73 Lenses</span>
+        </a>
+        <button class="view3d" type="button" data-model="sony" aria-haspopup="dialog" aria-label="3D view of Sony Alpha 7 IV"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D View</button>
+      </div>
+      <div class="guide-card">
+        <a class="guide fuji" href="./fujifilm/" target="_blank" rel="noopener noreferrer" aria-label="Fujifilm camera and lens atlas, opens in a new tab">
+          <div class="stage"><img src="./media/fujifilm-xt5.webp" width="1360" height="907" alt="Fujifilm X-T5" fetchpriority="high"></div>
+          <div class="caption">
+            <h2><img class="wordmark" src="./media/fujifilm.svg" alt="Fujifilm"></h2>
+            <div class="stats">
+              <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>61 Cameras</span>
+              <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>73 Lenses</span>
+            </div>
           </div>
-        </div>
-      </a>
+        </a>
+        <button class="view3d" type="button" data-model="fuji" aria-haspopup="dialog" aria-label="3D view of Fujifilm X-T5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D View</button>
+      </div>
     </div>
   </main>
+  <dialog id="modelDialog" class="model-dialog" aria-labelledby="modelTitle">
+    <div class="dialogHead">
+      <h2 id="modelTitle">Camera 3D View</h2>
+      <button id="closeModel" class="dialog-close" type="button" aria-label="Close 3D view"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </div>
+    <div id="modelStage" class="model-stage"></div>
+    <p lang="my" class="model-instructions">Camera ကို Mouse သို့မဟုတ် လက်နဲ့ ဆွဲပြီး လှည့်ကြည့်နိုင်ပါတယ်။</p>
+    <div class="model-credit"><span id="modelAuthor"></span><a id="modelSource" target="_blank" rel="noopener noreferrer">Open on Sketchfab ↗</a></div>
+    <small id="modelNote" hidden></small>
+  </dialog>
   <dialog id="info" aria-labelledby="infoTitle">
     <div class="dialogHead"><h2 id="infoTitle">About Camera Atlas</h2><button id="close" aria-label="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
     <p lang="my">Camera Atlas မှာ Canon၊ Sony နဲ့ Fujifilm တို့ရဲ့ Camera နဲ့ Lens မော်ဒယ်များ၊ အသုံးပြုပုံများနဲ့ ကုမ္ပဏီသမိုင်းကြောင်းတို့ကို မြန်မာလို လေ့လာနိုင်ပါတယ်။</p>
