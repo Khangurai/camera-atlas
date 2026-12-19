@@ -43,7 +43,13 @@ body:has(#story[open]){overflow:hidden}
 .feature-label{position:absolute;right:3%;bottom:6%;width:44%;text-align:center;font:500 .79rem/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:.025em;pointer-events:none}
 .cover:has(#hero.lenses) .feature-label{display:none}
 @media(max-width:680px){.cover:has(#hero:not(.lenses))::before{width:57%;height:70%;right:-6%}.cover #hero:not(.lenses){width:45%;height:57%;top:4%;right:-1%;padding:4px}.feature-label{width:45%;right:-1%;top:60%;bottom:auto;font-size:.63rem;line-height:1.25}}
-</style><script src="../media/featured-photo.js?v=1" defer></script></head>
+</style><script src="../media/featured-photo.js?v=1" defer></script>
+<link rel="stylesheet" href="../studio/base.css">
+<script src="../studio/switch.js" defer data-page="canon"></script>
+<link rel="preload" as="style" href="../studio/archive.css">
+<script src="../studio/finder.js" defer></script>
+<script src="../studio/archive.js" defer></script>
+</head>
 <body>
 <header>
 <div class="wrap nav">
