@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101315"><link rel="icon" href="./aperture.svg?v=lensguide">
 <link rel="preload" href="./my.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="./style.css?v=lensguide">
-<script src="./data.js" defer></script><script src="./atlas.js?v=lensguide" defer></script>
+<script src="./data.js" defer></script><script src="./atlas.js?v=lensguide-selected" defer></script>
 <style>#story{padding:0;width:min(940px,95vw);max-width:95vw;max-height:90dvh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:auto;overscroll-behavior:contain;font:16px/1.6 system-ui,Myanmar,sans-serif}
 body:has(#story[open]){overflow:hidden}
 #story::backdrop{background:#010706cf;backdrop-filter:blur(5px)}
@@ -36,7 +36,14 @@ body:has(#story[open]){overflow:hidden}
 #story h3{font-size:16px;overflow-wrap:anywhere}#story p{font-size:14px}#story .storyTop b{font-size:12px}
 #story .storyIntro{padding-block:20px}
 }
-@media(min-width:681px) and (max-width:1000px){.nav{gap:7px}.nav nav{gap:3px}.nav nav button{font-size:12px;padding:8px 5px;white-space:nowrap}.brand,.compareTop{font-size:14px}}@media(max-width:680px){#tabs{gap:3px}#tabs button{font-size:clamp(10px,2.87vw,14px);padding-inline:2px;flex:1 1 auto}}</style></head>
+@media(min-width:681px) and (max-width:1000px){.nav{gap:7px}.nav nav{gap:3px}.nav nav button{font-size:12px;padding:8px 5px;white-space:nowrap}.brand,.compareTop{font-size:14px}}@media(max-width:680px){#tabs{gap:3px}#tabs button{font-size:clamp(10px,2.87vw,14px);padding-inline:2px;flex:1 1 auto}}</style><style>:root{--feature-glow:#77483f99;--feature-mid:#41292b80}
+/* Brand-tinted camera feature panels. Lens hero styling remains original. */
+.cover:has(#hero:not(.lenses))::before{content:"";position:absolute;z-index:-3;right:0;top:0;width:59%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 64% 23%,var(--feature-glow),var(--feature-mid) 44%,transparent 76%)}
+.cover #hero:not(.lenses){width:46%;height:84%;right:2%;top:3%;object-fit:contain;object-position:center;mix-blend-mode:normal;mask-image:none;filter:drop-shadow(0 18px 25px #0008);padding:7px}
+.feature-label{position:absolute;right:3%;bottom:6%;width:44%;text-align:center;font:500 .79rem/1.4 system-ui,sans-serif;color:var(--muted);letter-spacing:.025em;pointer-events:none}
+.cover:has(#hero.lenses) .feature-label{display:none}
+@media(max-width:680px){.cover:has(#hero:not(.lenses))::before{width:57%;height:70%;right:-6%}.cover #hero:not(.lenses){width:45%;height:57%;top:4%;right:-1%;padding:4px}.feature-label{width:45%;right:-1%;top:60%;bottom:auto;font-size:.63rem;line-height:1.25}}
+</style><script src="../media/featured-photo.js?v=1" defer></script></head>
 <body>
 <header>
 <div class="wrap nav">
@@ -50,7 +57,8 @@ body:has(#story[open]){overflow:hidden}
 </div></header>
 <section class="hero">
 <div class="wrap cover">
-<img src="./camera.jpg" alt="Canon EOS R" class="coverimg" id="hero" fetchpriority="high">
+<img src="../media/canon-r8-mark-ii.webp" alt="Canon EOS R8 Mark II" class="coverimg" id="hero" data-cutout fetchpriority="high">
+<span class="feature-label">Canon EOS R8 Mark II</span>
 <div class="heroCopy">
 <div class="over"><i></i><span id="period">1934 – 2026</span><span class="sep"></span><span id="total">913 RECORDS</span></div>
 <h1><span id="heading">Camera</span> <em>lineup.</em></h1>

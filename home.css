@@ -168,3 +168,16 @@ dialog{padding:0 18px 20px}
   .model-dialog{padding:0 12px 14px}
 }
 @media(max-width:370px){main{width:89%}.guide{min-height:101px}.caption{padding:10px 8px}}
+
+/* User-selected photographs, same compact cinematic brand gallery. */
+.canon .stage{background:radial-gradient(ellipse at 64% 5%,#875245 0%,#38282b 44%,#131719 85%)}
+.sony .stage{background:radial-gradient(ellipse at 45% 8%,#717e97 0%,#333b49 45%,#131719 85%)}
+.fuji .stage{background:radial-gradient(ellipse at 60% 8%,#337967 0%,#183f37 45%,#131719 85%)}
+.guide .stage img[data-cutout]{object-fit:contain;object-position:center;transform:none;filter:drop-shadow(0 14px 14px #0007);mask-image:none;padding:8px 9px 11px}
+.guide .stage:before{opacity:.7}
+.guide .stage:after{background:linear-gradient(to top,var(--frame),transparent 22%)}
+.card-model{font-size:.74rem;color:#bac4c5;line-height:1.4;margin-top:5px;white-space:normal}
+.caption{padding-bottom:16px}
+.stats{margin-top:9px}
+@media(hover:hover){.guide:hover .stage img[data-cutout]{transform:scale(1.035)}}
+@media(max-width:880px){.guide .stage img[data-cutout]{padding:8px 5px;object-fit:contain}.guide .stage:after{background:linear-gradient(to left,var(--frame),transparent 10%)}.card-model{font-size:.69rem;margin-top:4px}.caption{padding-bottom:12px}}

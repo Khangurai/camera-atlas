@@ -31,7 +31,7 @@ function showNotice(t){clearTimeout(toastID);$('#snack').textContent=t;toastID=s
 function updateHero(){
  const l=isLens();
  $$('#tabs button[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===mode));
- $('#hero').src=l?'./lenses.webp':'./camera.webp';$('#hero').alt=l?'Fujifilm XF33mm F1.4':'Fujifilm X100VI';$('#hero').className='coverimg'+(l?' lenses':'');
+ $('#hero').src=l?'./lenses.webp':'../media/fujifilm-xt6.webp';$('#hero').alt=l?'Fujifilm XF33mm F1.4':'Fujifilm X-T6';$('#hero').className='coverimg'+(l?' lenses':'');
  $('#heading').textContent=l?'Lens':'Camera';
  $('#period').textContent=Math.min(...all().map(o=>o.y).filter(Boolean))+' – '+Math.max(...all().map(o=>o.y).filter(Boolean));
  $('#total').textContent=all().length+' RECORDS';
