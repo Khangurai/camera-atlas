@@ -39,11 +39,10 @@ const modelList = {
   },
   "fuji": {
     "brand": "fuji",
-    "id": "fec5ee9474f74a228f9230909656f6bf",
-    "name": "Fujifilm X-T5",
-    "author": "3dUVpro",
-    "source": "https://sketchfab.com/3d-models/camera-fujifilm-x-t5-fec5ee9474f74a228f9230909656f6bf",
-    "note": "AI-generated model; appearance may differ from the actual X-T5."
+    "id": "3137e2c26cab47538f7c3e75aa80af49",
+    "name": "Fujifilm X-T3 with 18-55mm Lens",
+    "author": "thelogicmatrix",
+    "source": "https://sketchfab.com/3d-models/fujifilm-x-t3-with-18-55mm-lens-3137e2c26cab47538f7c3e75aa80af49"
   }
 };
 const modelDialog = document.getElementById('modelDialog');
