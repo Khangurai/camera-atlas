@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101315"><link rel="icon" href="./aperture.svg?v=film">
 <link rel="preload" href="./my.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="./style.css?v=film">
-<script src="./data.js" defer></script><script src="./atlas.js?v=film-flagship" defer></script>
+<script src="./data.js" defer></script><script src="./atlas.js?v=film" defer></script>
 <style>#story{padding:0;width:min(940px,95vw);max-width:95vw;max-height:90dvh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;overflow:auto;overscroll-behavior:contain;font:16px/1.6 system-ui,Myanmar,sans-serif}
 body:has(#story[open]){overflow:hidden}
 #story::backdrop{background:#010706cf;backdrop-filter:blur(5px)}
@@ -36,11 +36,7 @@ body:has(#story[open]){overflow:hidden}
 #story h3{font-size:16px;overflow-wrap:anywhere}#story p{font-size:14px}#story .storyTop b{font-size:12px}
 #story .storyIntro{padding-block:20px}
 }
-@media(min-width:681px) and (max-width:1000px){.nav{gap:7px}.nav nav{gap:3px}.nav nav button{font-size:12px;padding:8px 5px;white-space:nowrap}.brand,.compareTop{font-size:14px}}@media(max-width:680px){#tabs{gap:3px}#tabs button{font-size:clamp(10px,2.87vw,14px);padding-inline:2px;flex:1 1 auto}}</style>
-<style>/* Flagship camera hero; leave lens mode unchanged. */
-.coverimg:not(.lenses){width:42%;height:84%;right:3%;top:8%;border-radius:14px;background:#f8f8f8;object-fit:cover;object-position:center;mix-blend-mode:normal;mask-image:none;}
-@media(max-width:680px){.coverimg:not(.lenses){width:42%;height:57%;right:0;top:9%;border-radius:10px;}}
-</style></head>
+@media(min-width:681px) and (max-width:1000px){.nav{gap:7px}.nav nav{gap:3px}.nav nav button{font-size:12px;padding:8px 5px;white-space:nowrap}.brand,.compareTop{font-size:14px}}@media(max-width:680px){#tabs{gap:3px}#tabs button{font-size:clamp(10px,2.87vw,14px);padding-inline:2px;flex:1 1 auto}}</style></head>
 <body>
 <header>
 <div class="wrap nav">
@@ -54,7 +50,7 @@ body:has(#story[open]){overflow:hidden}
 </div></header>
 <section class="hero">
 <div class="wrap cover">
-<img src="./photos/gfx100-ii.webp" alt="Fujifilm GFX100 II" title="Fujifilm GFX100 II" class="coverimg" id="hero" fetchpriority="high">
+<img src="./camera.webp" alt="Fujifilm X100VI" class="coverimg" id="hero" fetchpriority="high">
 <div class="heroCopy">
 <div class="over"><i></i><span id="period">2011 – 2026</span><span class="sep"></span><span id="total">61 RECORDS</span></div>
 <h1><span id="heading">Camera</span> <em>atlas.</em></h1>
