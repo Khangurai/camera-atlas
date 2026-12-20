@@ -169,7 +169,7 @@ function lab(area,id){
        if(!state.option)raf=requestAnimationFrame(now=>{if(!last)last=now;t+=Math.min(60,now-last)/1000;last=now;draw()})
      }
      cleanup=()=>cancelAnimationFrame(raf)
-     explain('Blur and skew','The illustrative readout time and exposure are independent. A shorter exposure sharpens each row but can leave the same slant. Preview cadence is limited by the display.','toolkit/shutter','Shutter calculator')
+     explain('Blur and skew','The illustrative readout time and exposure are independent. A shorter exposure sharpens each row but can leave the same slant. Preview cadence is limited by the display.','filmmaking/high-speed','High-speed shooting')
    }
    if(id==='color'){
      $('#tips').textContent='Compare the chroma footprints of eight luma samples. Then change code precision independently.'
@@ -235,7 +235,7 @@ function lab(area,id){
        }
        output.textContent=`f/${state.f} · focus ${state.focus} m · ${(Math.log2(ev)).toFixed(1)} EV`
      }
-     explain('Focal plane','Illustrative 36 mm sensor with a fixed shutter. Blur uses a thin-lens estimate. Brightness is relative to ISO 400 at f/2.8.','toolkit/dof','Measure depth of field')
+     explain('Focal plane','Illustrative 36 mm sensor with a fixed shutter. Blur uses a thin-lens estimate. Brightness is relative to ISO 400 at f/2.8.','technology/optics','Explore lens choices')
    }
    draw()
  }

@@ -138,8 +138,8 @@ const chapters={
    "Editorial",
    "All-Intra compresses each frame independently. Long GOP can reuse information between frames. H.264, HEVC and AV1 are codec families, while ProRes 422 is a common intraframe working format. Test seeking, hardware decoding and storage on the edit machine.",
    "Generate proxies with matching timecode, reel names and audio channels. Relink a sample timeline to originals and export a five-second master.",
-   "toolkit/proxy",
-   "Estimate proxy size",
+   "filmmaking/data",
+   "Plan media backups",
    "fuji,xocn"
   ],
   [
@@ -170,8 +170,8 @@ const chapters={
    "Test the usable range",
    "Expose an 18% card beside a face, a bright window and a textured black jacket. Bracket in one-stop steps. Normalize every take identically and match the card in post. Judge highlight clipping, hue shifts and shadow noise at delivery resolution.",
    "Repeat at both base settings under the lighting you will actually use. Keep a note of each profile’s reference grey.",
-   "toolkit/exposure",
-   "Match exposures",
+   "lab/grade",
+   "Try color grading",
    "sony"
   ],
   [
@@ -202,8 +202,8 @@ const chapters={
    "Check the trim",
    "An SDR version of an HDR grade needs a highlight and gamut check. Look at window texture, saturated reds and near-black separation. A technical conversion and a creative LUT have different jobs.",
    "Export a short range, reopen it in a color-managed project and compare scopes with the timeline before sending a master.",
-   "toolkit/export",
-   "Plan an export",
+   "technology/log",
+   "Read about log",
    "grade"
   ],
   [
@@ -218,8 +218,8 @@ const chapters={
    "Character",
    "Pull focus past an edge and watch for breathing, distortion and changing flare. An MTF chart describes contrast transfer at different detail scales. Inspect actual out-of-focus points and coating flare for a creative match.",
    "Record a round object, chart and practical light at both focus marks. Check the round object looks round in post.",
-   "toolkit/anamorphic",
-   "Calculate desqueeze",
+   "lab/gate",
+   "Try framing",
    "canon"
   ],
   [
@@ -250,8 +250,8 @@ const chapters={
    "Check the whole signal path",
    "Verify the resolution, frame rate and clean feed over HDMI or SDI. A wireless receiver, splitter or monitor may limit a format or add latency. Confirm who sees a display transform and who receives the clean signal.",
    "Play a clap back through the actual path. Put the camera master and the recorder file side by side, then check first and last sync.",
-   "toolkit/timecode",
-   "Work in frames",
+   "filmmaking/sound",
+   "Record sound",
    "gen"
   ],
   [
@@ -332,8 +332,8 @@ const chapters={
    "Leave useful space",
    "A high angle reveals paths and distances. A low angle can hide the floor and separate a face against the sky. Negative space gains meaning when the actor looks or moves toward it. Watch corners for accidental lines through a face.",
    "Match the same portrait size with two different lenses. Record your camera distance each time, then compare the background size.",
-   "toolkit/fov",
-   "Measure field of view",
+   "lab/studio",
+   "Try camera placement",
    "shot"
   ],
   [
@@ -396,8 +396,8 @@ const chapters={
    "Repeat the move",
    "Program acceleration outside the usable section of a motorized slide. Mark the starting position and trigger cue. Shoot an empty pass, product pass and effect pass at identical focus and exposure. Test for flicker at the intended dimmer level.",
    "Cut on the first contact between a drop and the surface. Shift the sound transient one or two frames to judge impact.",
-   "toolkit/slow",
-   "Calculate slow motion",
+   "lab/motion",
+   "Explore motion",
    "shoot"
   ],
   [
@@ -412,8 +412,8 @@ const chapters={
    "Build the mix",
    "Record room tone and prop sounds separately. Cut dialogue first, bridge the edit with ambience, then place Foley and music. Check peak and integrated loudness against the actual delivery brief. Listen again on a small speaker.",
    "Have the speaker whisper and then speak loudly at performance distance. Confirm headroom and listen for distortion before rolling the scene.",
-   "toolkit/audio",
-   "Size the audio files",
+   "technology/sync",
+   "Explore sync",
    "audio"
   ],
   [
@@ -444,8 +444,8 @@ const chapters={
    "In post",
    "Keep originals, project files, grade references, licensed assets, sound stems and a master. Choose XML, AAF or EDL for the receiving system and test a short round trip. A 3-2-1 plan keeps three copies across two kinds of storage with one copy off site.",
    "Restore a short section from the backup and check fonts, linked graphics, sound and color before wrapping.",
-   "toolkit/backup",
-   "Size the archive",
+   "filmmaking/plan",
+   "Open shot planner",
    "grade"
   ],
   [
@@ -460,8 +460,8 @@ const chapters={
    "Place the focus plane",
    "For landscapes compare near and far texture at output size. Hyperfocal distance depends on an acceptable blur circle. More depth from a small aperture trades against diffraction. A static macro subject may benefit from a focus stack instead.",
    "Take three frames at f/5.6, f/8 and f/16 with matched exposure. Compare fine detail at the focal plane and at the edges of the desired depth.",
-   "toolkit/dof",
-   "Check depth of field",
+   "lab/focus",
+   "Explore depth of field",
    "shot"
   ],
   [
@@ -476,8 +476,8 @@ const chapters={
    "Build a sequence",
    "Keep exposure and white balance consistent across a stable night. Allow for write time between starts. For trails minimize gaps. For a still, align stars and stack frames for noise reduction. The stationary ground needs a separate alignment.",
    "Estimate a 10-second clip at 24 fps. Capture 240 usable frames plus handles, then check the first few at full resolution.",
-   "toolkit/sky",
-   "Plan the night",
+   "toolkit/trail",
+   "Calculate star trails",
    "sun"
   ]
  ],

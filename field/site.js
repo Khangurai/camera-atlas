@@ -41,7 +41,7 @@ function results(){
     const rank=a===q?8:b===q||exactAlias?7:a.startsWith(q)?6:b.startsWith(q)?5:a.includes(q)?4:basic(cat+label+keys).includes(q)||basic(label+cat).includes(q)?3:basic(keys).includes(q)?2:0
     return [rank,label,cat,link]
  }).filter(z=>z[0]).sort((a,b)=>b[0]-a[0]):index.filter(x=>['Cameras & lenses','Section'].includes(x[1])).map(x=>[0,...x])
- hits.innerHTML=matches.length?matches.slice(0,80).map(([,label,cat,link])=>`<a class="hit" href="${link}" ${link.startsWith('./')?'target="_blank" rel="noopener"':''}><span>${clean(label)}</span><small>${clean(cat)}</small></a>`).join('')+(matches.length>80?'<p>Showing 80 results. Add a model name or year to narrow the list.</p>':''):`<p>${loaded?'No matches. Try “FX3”, “open gate” or “storage”.':'Searching models…'}</p>`
+ hits.innerHTML=matches.length?matches.slice(0,80).map(([,label,cat,link])=>`<a class="hit" href="${link}" ${link.startsWith('./')?'target="_blank" rel="noopener"':''}><span>${clean(label)}</span><small>${clean(cat)}</small></a>`).join('')+(matches.length>80?'<p>Showing 80 results. Add a model name or year to narrow the list.</p>':''):`<p>${loaded?'No matches. Try “FX3”, “open gate” or “palette”.':'Searching models…'}</p>`
 }
 $('#find').onclick=()=>{
  collapse();lookup.value='';buildIndex();results();modal.showModal();lookup.focus();modal.scrollTop=0

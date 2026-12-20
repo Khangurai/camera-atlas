@@ -254,3 +254,16 @@ figcaption i{height:16px;width:27px;display:block;border:1px solid var(--edge);b
  .shot{break-inside:avoid}.fields{grid-template-columns:1fr 1fr!important}.fields textarea{height:auto;overflow:visible;field-sizing:content}
 }
 
+.palbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:20px 0 14px}
+#photoDrop{position:relative;width:100%;display:grid;place-items:center;min-height:190px;background:var(--panel);border:1px dashed var(--low);border-radius:14px;overflow:hidden;padding:0}
+#photoDrop:hover,#photoDrop.over{border-color:var(--brand);background:var(--wash)}
+#photoDrop img{width:100%;height:clamp(210px,33vh,380px);object-fit:contain;pointer-events:none}
+#photoDrop span{position:absolute;pointer-events:none;background:var(--ink);color:var(--base);border-radius:40px;padding:11px 20px;font-size:.92rem}
+#photoDrop img:not([hidden])+span{bottom:14px;right:14px;background:#0b0d10de;color:white}
+#swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,102px),1fr));gap:8px;margin-top:14px}
+#swatches button{font:500 .86rem monospace;background:var(--panel);border:1px solid var(--edge);border-radius:10px;overflow:hidden;padding:0}
+#swatches i{display:block;height:76px}
+#swatches span{display:block;padding:12px 0}
+#swatches button:hover{border-color:var(--brand)}
+#feedback{color:var(--brand);min-height:1.6em;font-size:.9rem}
+@media(max-width:550px){.palbar .pill{padding-inline:12px;font-size:.8rem}#swatches{grid-template-columns:repeat(auto-fit,minmax(79px,1fr))}#swatches i{height:60px}}

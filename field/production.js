@@ -35,7 +35,7 @@ function gear(area){
   kit.innerHTML=`<img class="plate" src="./field/${s[1]}.webp" alt="${s[0]} setup inspiration"><h3>${s[2]}</h3><p lang="my">${s[3]}</p>
   <div class="check-top"><b>Pack list</b><output></output></div>
   <div class="kitlist">${rows.map(([group,title,why],i)=>`<div><input type="checkbox" aria-label="Pack ${group}" ${checks.has(i)?'checked':''}><div><small>${group}</small><strong>${title}</strong><p>${why}</p></div></div>`).join('')}</div>
-  <div class="chips"><button class="pill" id="kitcsv">Export kit CSV</button><a href="#lab/rig" class="pill">3D rig</a><a class="pill" href="#toolkit/storage">Plan storage</a></div>
+  <div class="chips"><button class="pill" id="kitcsv">Export kit CSV</button><a href="#lab/rig" class="pill">3D rig</a><a class="pill" href="#toolkit/palette">Color palette</a></div>
   <h3>Suggested coverage</h3><ol>${s[9].split('|').map(x=>`<li>${x}</li>`).join('')}</ol>
   <a class="pill primary" href="?shoot=${shoot}#filmmaking/plan">Open shot planner</a>`
   const update=()=>kit.querySelector('output').textContent=`${checks.size} of ${rows.length} packed`
