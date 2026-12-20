@@ -346,3 +346,14 @@ output{color:var(--accent);font-size:14px}
 .sensor-demo{display:flex;gap:5px;align-items:end}
 .sensor-box{display:grid;place-items:center;border:1px solid var(--accent);background:rgb(var(--beam)/.2);font-size:11px}
 @media(prefers-reduced-motion:reduce){.optics i{display:none}}
+
+:host{--paper:#090c0f;--mint:#ff985b;--ink:#130e0c}
+:host([data-brand=sony]){--accent:#a9cee8;--beam:74 123 159;--shadow:30 52 75}
+:host([data-brand=canon]){--accent:#ffb083;--beam:189 102 58;--shadow:64 36 26}
+:host([data-brand=fujifilm]){--accent:#aad8cb;--beam:67 122 124;--shadow:28 58 60}
+.set-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 20px;margin-top:19px}
+.set-links a,footer a{font-size:14px;font-weight:700;letter-spacing:-.025em;color:var(--copy)}
+.set-links a:hover,footer a:hover{text-decoration:underline;text-underline-offset:5px;color:var(--accent)}
+footer{flex-wrap:wrap;gap:12px 16px}
+@media(max-width:690px){.set-links{justify-content:center;margin:14px auto 0;gap:7px 15px}.set-links a{font-size:13px}}
+

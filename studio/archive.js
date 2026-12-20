@@ -133,7 +133,7 @@
  const opts=(arr,value)=>arr.map(x=>opt(x,x,value)).join('');
  const style=document.createElement('link');
  style.rel='stylesheet';
- style.href=new URL('archive.css?v=2',document.currentScript.src).href;
+ style.href=new URL('archive.css?v=beyond',document.currentScript.src).href;
 
 
  root.innerHTML=`<header><div class="wrap bar">
@@ -155,6 +155,7 @@
       <label>${svg('search',20)}<input type="search" id="search" autocomplete="off"><kbd>/</kbd></label>
       ${btn('finder',svg('star',19)+'<span>AI Finder</span>','accent')}
     </div>
+    <div class="set-links"><a href="../?brand=${slug}&amp;shoot=0#filmmaking/gear">Commercial kit</a><a href="../?brand=${slug}&amp;shoot=1#filmmaking/gear">Short film kit</a><a href="../#lab/rig">3D rig</a><a href="../#toolkit">Toolkit</a></div>
    </div>
    <div class="visual">
      <div class="halo"></div><div class="ticks"></div>
@@ -173,7 +174,7 @@
    <div id="list"></div><div id="more"></div>
   </section>
  </main>
- <footer class="wrap"><b>${brand} Atlas</b>${btn('mount','Mount guide')+btn('sources','Sources &amp; coverage')+btn('export',svg('download',15)+'CSV')+btn('top','Top '+svg('up',15))}</footer>
+ <footer class="wrap"><b>${brand} Atlas</b><a href="https://beacons.ai/therayxperience" target="_blank" rel="noopener noreferrer" aria-label="Design by rayXperience">rayXperience</a>${btn('mount','Mount guide')+btn('sources','Sources &amp; coverage')+btn('export',svg('download',15)+'CSV')+btn('top','Top '+svg('up',15))}</footer>
  <dialog aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2>
  ${btn('close',svg('close',20),'icon','','aria-label="Close" autofocus')}</div>
  <section id="panel"></section><div role="status" id="notice"></div></dialog>
@@ -416,6 +417,7 @@
     <div class="relatives">${relative(older,'Earlier in series')+relative(newer,'Later in series')}</div>
     <dl>${Object.entries(x.specs).filter(([k,v])=>v&&k!=='Use'&&v!==x.purpose).map(([k,v])=>`<div><dt>${html(k)}</dt><dd>${html(v)}</dd></div>`).join('')}</dl>
     ${kind==='c'?'<p class="tiny" lang="my">ဗီဒီယိုရိုက်ရာမှာ frame rate၊ crop နဲ့ codec တွေက ရွေးထားတဲ့ recording mode အလိုက် ကွာနိုင်ပါတယ်။</p>':''}
+    <div class="links"><a href="../?brand=${slug}#filmmaking/gear">${brand} production kits</a><a href="../#lab/gate">Framing lab</a><a href="../#technology">Technology</a></div>
     <div class="links">${refs}${btn('sources','Sources &amp; coverage')}</div>`;
    show(brand+(kind==='c'?' camera':' lens'),entry,'details');
  }
@@ -621,6 +623,9 @@
  root.addEventListener('toggle',e=>{if(e.target.matches('.branch'))reveal(e.target)},true);
  modal.addEventListener('close',()=>{
     panel.replaceChildren();document.body.classList.remove('locked');
+    if(location.search.includes('model=')){
+      const clean=new URL(location.href);clean.searchParams.delete('model');history.replaceState(null,'',clean)
+    }
  });
  modal.addEventListener('click',e=>{
     if(e.target!==modal)return;
@@ -630,6 +635,8 @@
  root.addEventListener('error',e=>{
    if(e.target.matches?.('.shot img'))e.target.parentElement.textContent='Image unavailable';
  },true);
+ const target=byId.get(new URLSearchParams(location.search).get('model'));
+ if(target){kind=target.kind;s=state[kind]}
  setHeading();
  render(true);
  style.addEventListener('load',()=>{
@@ -637,6 +644,7 @@
    document.getElementById('archive-status').remove();
    env.light(el('.visual'));
    node.hidden=false;
+   if(target)detailView(target);
    document.addEventListener('keydown',e=>{
      if(e.key!=='/'||e.metaKey||e.ctrlKey||e.altKey)return;
      if(!modal.open&&!document.querySelector('dialog[open]')&&root.activeElement!==field){

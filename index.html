@@ -4,50 +4,86 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c0f10">
-  <meta name="description" content="Explore Canon, Sony and Fujifilm cameras, lenses and company history. Browse model families and compare specifications with guides in Burmese.">
-  <title>Camera Atlas — Canon, Sony &amp; Fujifilm</title>
+  <meta name="description" content="Explore Sony, Canon and Fujifilm cameras and lenses. Study cinematography, plan a shoot and experiment with a 3D camera rig in Camera Atlas.">
+  <meta property="og:title" content="Camera Atlas — Beyond the Camera">
+  <meta property="og:image" content="./field/horizon.webp">
+  <meta property="og:description" content="The Art, Science &amp; Technology of Visual Storytelling">
+  <link rel="preload" href="./field/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="./field/horizon.webp">
+  <title>Camera Atlas — Beyond the Camera</title>
   <link rel="icon" href="./media/aperture.svg">
   <link rel="preload" href="./media/my.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="./media/Manrope_700Bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="./home.css?v=selected-photos">
+  <link rel="stylesheet" href="./home.css?v=beyond">
   <script>try {if (localStorage.getItem('atlas-home-theme')==='light')document.documentElement.dataset.theme='light'} catch {}</script>
   <script src="./home.js?v=3d3" defer></script>
   <script src="./media/featured-photo.js?v=1" defer></script>
-  <link rel="stylesheet" href="./studio/base.css?v=2">
+  <script defer src="./field/sun.js"></script>
+  <script defer src="./field/motion.js"></script>
+  <script type="module" src="./field/site.js"></script>
   <script src="./studio/core.js" defer></script>
 </head>
-<body class="atlas-home cinema">
+<body class="on-set">
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="camera" viewBox="0 0 24 24"><path d="M4 7h2.9l1.5-2.7c.2-.4.6-.6 1-.6h5.2c.4 0 .8.2 1 .6L17.1 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
       <symbol id="lens" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="17" rx="2"/><path d="M5 7h14M5 15h14M8 10v2M11 10v2M14 10v2M17 10v2M8 21h8"/></symbol>
     </defs>
   </svg>
-  <header>
-    <div class="bar">
-      <div class="identity"><img src="./media/aperture.svg" width="34" height="34" alt="">Camera Atlas</div>
-      <nav aria-label="Site">
-        <button id="about" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5m0-9v.3"/></svg>About</button>
-        <span class="divider"></span>
-        <button id="theme" aria-label="Use light theme" title="Use light theme">
+
+<a class="skip" href="#atlas">Skip to cameras</a>
+<header id="mast">
+<div class="wrap bar"><a class="logo" href="#home" aria-label="Camera Atlas home"><img src="./media/aperture.svg" alt="" width="34" height="34">Camera Atlas</a>
+<nav id="links" aria-label="Main">
+<a href="#atlas">Atlas</a>
+<a href="#technology">Technology</a>
+<a href="#filmmaking">Filmmaking</a>
+<a href="#lab">Visual Lab</a>
+<a href="#toolkit">Toolkit</a>
+<a href="#cinema">Cinema</a>
+</nav>
+<div class="utilities">
+<button id="find" aria-label="Search Camera Atlas" title="Search ( / )"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M20.6 20.6 16 16M18 10.6a7.4 7.4 0 1 1-14.8 0 7.4 7.4 0 0 1 14.8 0Z"/></svg></button>
+<i></i>        <button id="theme" aria-label="Use light theme" title="Use light theme">
           <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M19.2 4.8l-1.7 1.7M6.5 17.5l-1.7 1.7"/></svg>
           <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 15.1A9.1 9.1 0 0 1 8.9 3.2a9.1 9.1 0 1 0 11.9 11.9Z"/></svg>
         </button>
-      </nav>
+
+<button id="mobile" aria-label="Menu" aria-controls="links" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M3 7h18M3 16h18"/></svg></button>
+</div></div>
+</header>
+<main id="home">
+<section class="hero" aria-labelledby="title">
+<div class="scenery" aria-hidden="true"><img class="panorama active" src="./field/horizon.webp" alt="" fetchpriority="high" width="1939" height="811"><canvas id="particles"></canvas></div>
+<div class="wrap compose">
+  <div class="hero-copy">
+    <h1 id="title">Beyond the<br>Camera<span>.</span></h1>
+    <p>The Art, Science &amp; Technology of Visual Storytelling</p>
+    <div class="commands">
+      <a class="pill primary" href="#atlas"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Explore Atlas</a>
+      <button id="screen"><i><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M8 5.5 18.5 12 8 18.5Z"/></svg></i>Watch Reel</button>
     </div>
-  </header>
-  <main>
-    <div class="intro">
-      <div class="exposure" aria-hidden="true"><i></i><b></b><i></i></div>
-      <h1>Explore by <em>brand</em></h1>
-      <p lang="my">ကင်မရာနဲ့ မှန်ဘီလူးတွေကို ထွက်ရှိနှစ်၊ မျိုးဆက်နဲ့ အသုံးပြုပုံအလိုက် လေ့လာပါ။</p>
-    </div>
+  </div>
+</div>
+<div class="wrap lower">
+  <div class="frames" role="group" aria-label="Cinematic landscapes">
+    <span id="frame-num">01</span>
+    <button aria-label="Desert light" title="Desert light" aria-pressed="true" data-view="0"></button><button aria-label="North Atlantic" title="North Atlantic" aria-pressed="false" data-view="1"></button><button aria-label="Starlight" title="Starlight" aria-pressed="false" data-view="2"></button><button aria-label="Embers" title="Embers" aria-pressed="false" data-view="3"></button>
+    <span>04</span>
+  </div>
+  <button id="sound" aria-pressed="false"><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i><span>Sound off</span></button>
+</div>
+</section>
+<section id="atlas" class="wrap archive">
+<div class="section-head">
+ <h2>Explore by brand</h2>
+ <div class="light-meta"><span><svg class="icon"><use href="#camera"/></svg> 1,056 cameras</span><span><svg class="icon"><use href="#lens"/></svg>721 lenses</span></div>
+</div>
     <div class="guides">
       <div class="guide-card">
         <a class="guide canon" href="./canon/" target="_blank" rel="noopener noreferrer" aria-label="Canon camera and lens atlas, opens in a new tab">
-          <div class="stage"><img src="./media/canon-r8-mark-ii.webp" width="1200" height="1200" alt="Canon EOS R8 Mark II" data-cutout fetchpriority="high"><span class="frame-no" aria-hidden="true">01</span></div>
+          <div class="stage"><img src="./media/canon-r8-mark-ii.webp" width="1200" height="1200" alt="Canon EOS R8 Mark II" data-cutout decoding="async"></div>
           <div class="caption">
-            <h2><img class="wordmark" src="./media/canon.svg" alt="Canon"><svg class="outbound" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+            <h2><img class="wordmark" src="./media/canon.svg" alt="Canon"></h2>
             <p class="card-model">Canon EOS R8 Mark II</p>
             <div class="stats">
               <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>913 Cameras</span>
@@ -59,10 +95,10 @@
       </div>
       <div class="guide-card">
         <a class="guide sony" href="./sony/" target="_blank" rel="noopener noreferrer" aria-label="Sony camera and lens atlas, opens in a new tab">
-          <div class="stage"><img src="./media/sony-alpha1.webp" width="1200" height="1144" alt="Sony α1 (Alpha 1)" data-cutout fetchpriority="high"><span class="frame-no" aria-hidden="true">02</span></div>
+          <div class="stage"><img src="./media/sony-alpha1.webp" width="1200" height="1144" alt="Sony α1 (Alpha 1)" data-cutout decoding="async"></div>
           <div class="caption">
-            <h2><img class="wordmark" src="./media/sony.svg" alt="Sony"><svg class="outbound" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
-            <p class="card-model">Sony α1 (Alpha 1)</p>
+            <h2><img class="wordmark" src="./media/sony.svg" alt="Sony"></h2>
+            <p class="card-model">Sony α1</p>
             <div class="stats">
               <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>82 Cameras</span>
               <span><svg class="icon" aria-hidden="true"><use href="#lens"/></svg>92 Lenses</span>
@@ -73,9 +109,9 @@
       </div>
       <div class="guide-card">
         <a class="guide fuji" href="./fujifilm/" target="_blank" rel="noopener noreferrer" aria-label="Fujifilm camera and lens atlas, opens in a new tab">
-          <div class="stage"><img src="./media/fujifilm-xt6.webp" width="1875" height="1563" alt="Fujifilm X-T6" data-cutout fetchpriority="high"><span class="frame-no" aria-hidden="true">03</span></div>
+          <div class="stage"><img src="./media/fujifilm-xt6.webp" width="1875" height="1563" alt="Fujifilm X-T6" data-cutout decoding="async"></div>
           <div class="caption">
-            <h2><img class="wordmark" src="./media/fujifilm.svg" alt="Fujifilm"><svg class="outbound" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></h2>
+            <h2><img class="wordmark" src="./media/fujifilm.svg" alt="Fujifilm"></h2>
             <p class="card-model">Fujifilm X-T6</p>
             <div class="stats">
               <span><svg class="icon" aria-hidden="true"><use href="#camera"/></svg>61 Cameras</span>
@@ -86,7 +122,26 @@
         <button class="view3d" type="button" data-model="fuji" aria-haspopup="dialog" aria-label="3D view of Fujifilm X-T3 with 18-55mm Lens"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>3D · X-T3</button>
       </div>
     </div>
-  </main>
+
+</section>
+<section class="wrap feature">
+ <div class="edition"><a href="#filmmaking/gear"><img src="./field/glass.webp" loading="lazy" alt="Amber perfume bottle and cinema camera on a tabletop set"></a></div>
+ <div class="story">
+  <div class="eyeline">Commercial filmmaking</div>
+  <h2>Light the glass.</h2>
+  <p>Where does the highlight land? Place a strip of light, shape the edges with flags and build a camera kit for the final push in.</p>
+  <div class="chips"><a class="pill primary" href="#filmmaking/gear">Plan a shoot</a><a class="pill" href="#lab/rig">3D rig</a></div>
+ </div>
+</section>
+<section class="wrap index-section">
+<div><span class="eyeline">Field guide</span><h2>Behind the frame</h2></div>
+<div class="contents"><a href="#technology/open-gate"><strong>Technology</strong><span>Open gate & recording formats</span></a><a href="#filmmaking/movement"><strong>Filmmaking</strong><span>Blocking & camera movement</span></a><a href="#lab/studio"><strong>Visual Lab</strong><span>Virtual lighting studio</span></a><a href="#toolkit/timelapse"><strong>Toolkit</strong><span>Timelapse & storage planning</span></a><a href="#cinema/greyhound"><strong>Cinema</strong><span>Greyhound & handheld motion</span></a></div>
+</section>
+</main>
+<main id="reader" class="wrap" hidden tabindex="-1"></main>
+<footer><div class="wrap"><a class="logo" href="#home" aria-label="Camera Atlas home"><img src="./media/aperture.svg" alt="" width="34" height="34">Camera Atlas</a><button id="about" aria-haspopup="dialog">About</button><a href="#toolkit">Toolkit</a><a class="designer" href="https://beacons.ai/therayxperience" target="_blank" rel="noopener noreferrer" aria-label="Website designer rayXperience on Beacons">Design by <strong>rayXperience</strong><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M9.5 14.5l5-5M7 11l-2 2a4.25 4.25 0 0 0 6 6l2-2M11 7l2-2a4.25 4.25 0 0 1 6 6l-2 2"/></svg></a></div></footer>
+<dialog id="search" aria-label="Search Camera Atlas"><div class="dialogHead"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M20.6 20.6 16 16M18 10.6a7.4 7.4 0 1 1-14.8 0 7.4 7.4 0 0 1 14.8 0Z"/></svg><input id="lookup" type="search" aria-label="Search" placeholder="Search cameras, lenses, topics and tools" autocomplete="off" autofocus><button aria-label="Close search" data-close><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M5 5 19 19M5 19 19 5"/></svg></button></div><div id="hits"></div></dialog>
+<dialog id="reel" aria-label="Camera Atlas showreel"><button data-close aria-label="Close reel"><svg viewBox="0 0 24 24" aria-hidden="true" class="icon "><path d="M5 5 19 19M5 19 19 5"/></svg></button><canvas width="1680" height="768" aria-label="Cinematic landscapes, production photography and lens studies"></canvas><div class="transport"><button id="toggle">Pause</button><input type="range" min="0" max="24" step="0.01" value="0" aria-label="Reel position"><output>0:00 / 0:24</output><button id="reelAudio">Mute</button></div></dialog>
   <dialog id="modelDialog" class="model-dialog" aria-labelledby="modelTitle">
     <div class="dialogHead">
       <h2 id="modelTitle">Camera 3D View</h2>
@@ -94,7 +149,7 @@
     </div>
     <div id="modelStage" class="model-stage"></div>
     <p lang="my" class="model-instructions">Camera ကို Mouse သို့မဟုတ် လက်နဲ့ ဆွဲပြီး လှည့်ကြည့်နိုင်ပါတယ်။</p>
-    <div class="model-credit"><span id="modelAuthor"></span><a id="modelSource" target="_blank" rel="noopener noreferrer">Open on Sketchfab ↗</a></div>
+    <div class="model-credit"><span id="modelAuthor"></span><a id="modelSource" target="_blank" rel="noopener noreferrer">Open on Sketchfab</a></div>
     <small id="modelNote" hidden></small>
   </dialog>
   <dialog id="info" aria-labelledby="infoTitle">
@@ -102,7 +157,7 @@
     <p lang="my">Camera Atlas မှာ Canon၊ Sony နဲ့ Fujifilm တို့ရဲ့ Camera နဲ့ Lens မော်ဒယ်များ၊ အသုံးပြုပုံများနဲ့ ကုမ္ပဏီသမိုင်းကြောင်းတို့ကို မြန်မာလို လေ့လာနိုင်ပါတယ်။</p>
     <p lang="my"><b>Tree</b> မှာ Model Series အလိုက် စုစည်းကြည့်ရှုနိုင်ပြီး <b>Timeline</b> မှာ ထွက်ရှိခဲ့တဲ့နှစ်အလိုက် လေ့လာနိုင်ပါတယ်။ <b>Compare</b> မှာ Brand တူ Camera ၃ လုံးအထိ ဒါမှမဟုတ် Lens ၃ လုံးအထိ Specifications တွေကို နှိုင်းယှဉ်ကြည့်နိုင်ပါတယ်။</p>
     <p lang="my">ပင်မစာမျက်နှာမှာ ဖော်ပြထားတဲ့ အရေအတွက်တွေဟာ ဒီဝက်ဘ်ဆိုက်မှာ စုစည်းထားတဲ့ မှတ်တမ်းအရေအတွက် ဖြစ်ပါတယ်။ Camera စာရင်းမှာ Model Series အချို့ကိုပါ ထည့်သွင်းထားပြီး Lens စာရင်းမှာ Converter တွေလည်း ပါဝင်ပါတယ်။</p>
-    <h3>Cover photography</h3>
+    <h3>Image credits</h3><p>Original AI-generated landscapes and studio illustrations accompany the field guides. The film essays use illustrative images. Camera photos and model credits are listed separately.</p>
     <ul>
       <li>Canon EOS R8 Mark II · Supplied photo · <a href="https://www.usa.canon.com/support/p/eos-r8-mark-ii-camera-body" target="_blank" rel="noopener noreferrer">Model information</a></li>
       <li>Sony α1 (Alpha 1) · Supplied photo · KenRockwell.com (as marked on image)</li>
